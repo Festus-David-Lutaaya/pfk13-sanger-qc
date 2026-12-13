@@ -1,0 +1,38 @@
+# Default parameters for pfk13_sanger_qc.py
+# Any value can be overridden on the command line (e.g. --mixed-ratio 0.25).
+# Copy this file and pass it with --config to keep a documented set of settings
+# for your own project. Every run writes the parameters it actually used to
+# <out>/tables/run_parameters.json.
+
+[trimming]
+error_limit = 0.01     # Mott (modified-Richardson) trimming limit; 0.01 = Phred 20
+min_trim_len = 300     # trimmed reads shorter than this are FAILED
+
+[codon_calling]
+min_q = 20             # every base of a codon needs Phred >= this for the codon to be called
+codon_start = 453      # first codon analysed (K13 propeller domain starts at 453)
+codon_end = 714        # last codon analysed (inclusive)
+
+[mixed_peaks]
+mixed_ratio = 0.30     # secondary/primary peak-height ratio that defines a mixed base
+noise_fold = 3.0       # ratio must also be >= noise_fold x local background ratio
+noise_window = 10      # +/- bases used for the local background (median) ratio
+max_mixed_sites = 2    # more mixed bases than this in the analysed codons => trace is NOISY
+sensitivity_ratios = [0.20, 0.25, 0.30, 0.33, 0.50]   # mixed calls re-counted at each
+
+[artefacts]
+dye_blob_start = 60    # read positions where BigDye v3.1 dye blobs typically appear;
+dye_blob_end = 90      # mixed calls inside this window are flagged and not scored
+
+[alignment]
+match_score = 2
+mismatch_score = -3
+open_gap_score = -5
+extend_gap_score = -2
+
+[samples]
+# Optional Python regular expression applied to each file name (without .ab1).
+# If it contains a group, group 1 is used as the sample ID; otherwise the whole
+# match is used. Empty = use the file name without extension.
+# Example: "^(.+?)_Plate" turns "S01_A01_Plate1-K13_F.ab1" into "S01_A01".
+sample_id_regex = ""

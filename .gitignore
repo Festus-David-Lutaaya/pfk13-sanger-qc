@@ -1,0 +1,27 @@
+# Data and results: never commit sequencing traces or outputs
+*.ab1
+*.abi
+*.scf
+data/
+results/
+outputs/
+out/
+tables/
+figures/
+*.xlsx
+*.tsv
+!tests/**/*.tsv
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

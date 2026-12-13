@@ -1,0 +1,6 @@
+# Tested with Python 3.11-3.13
+biopython==1.88
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
+openpyxl==3.1.5   # optional: writes tables/all_tables.xlsx
